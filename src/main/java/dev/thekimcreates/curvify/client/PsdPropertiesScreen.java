@@ -153,8 +153,8 @@ public final class PsdPropertiesScreen extends Screen {
     }
 
     @Override
-    public void renderBackground(DrawContext context, int mouseX, int mouseY, float delta) {
-        super.renderBackground(context, mouseX, mouseY, delta);
+    public void renderBackground(DrawContext context) {
+        super.renderBackground(context);
         drawPanel(context, panelLeft(), panelTop());
     }
 

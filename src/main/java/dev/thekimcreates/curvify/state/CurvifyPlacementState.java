@@ -68,7 +68,7 @@ public final class CurvifyPlacementState extends PersistentState {
 
     public static CurvifyPlacementState get(ServerWorld world) {
         return world.getPersistentStateManager().getOrCreate(
-                CurvifyPlacementState::new, CurvifyPlacementState::fromNbt, STORAGE_KEY);
+                CurvifyPlacementState::fromNbt, CurvifyPlacementState::new, STORAGE_KEY);
     }
 
     private static CurvifyPlacementState fromNbt(NbtCompound nbt) {
