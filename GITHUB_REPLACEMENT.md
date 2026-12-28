@@ -23,5 +23,5 @@ git commit -m "Curvify v2.0.1: smoother collision, placement confirmation and ma
 git push -u origin release/curvify-v2.0.1-interactions
 ```
 
-Open a pull request into main. Use `build/libs/Curvify-v2.0.1+1.20.4-Interaction.jar`
+Open a pull request into main. Use `build/libs/Curvify-v2.0.1+1.20.1-Interaction.jar`
 as the release download, not a development or sources JAR.

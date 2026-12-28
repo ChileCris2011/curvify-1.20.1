@@ -1,6 +1,5 @@
 package dev.thekimcreates.curvify.state;
 
-import net.minecraft.datafixer.DataFixTypes;
 import net.minecraft.nbt.NbtCompound;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.PersistentState;
@@ -12,12 +11,6 @@ import java.util.Optional;
 public final class CurvifyPlacementState extends PersistentState {
     public static final String STORAGE_KEY = "curvify_placements";
     private static final String PLACEMENTS = "Placements";
-    private static final Type<CurvifyPlacementState> TYPE = new Type<>(
-            CurvifyPlacementState::new,
-            CurvifyPlacementState::fromNbt,
-            DataFixTypes.SAVED_DATA_MAP_DATA
-    );
-
     private final Map<String, PlacementRecord> placements = new LinkedHashMap<>();
     public final PanelIndex index = new PanelIndex();
 
@@ -74,7 +67,8 @@ public final class CurvifyPlacementState extends PersistentState {
     }
 
     public static CurvifyPlacementState get(ServerWorld world) {
-        return world.getPersistentStateManager().getOrCreate(TYPE, STORAGE_KEY);
+        return world.getPersistentStateManager().getOrCreate(
+                CurvifyPlacementState::new, CurvifyPlacementState::fromNbt, STORAGE_KEY);
     }
 
     private static CurvifyPlacementState fromNbt(NbtCompound nbt) {
