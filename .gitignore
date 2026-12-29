@@ -1,5 +1,9 @@
 .gradle/
+bin/
 build/
 run/
 libs/*.jar
 !gradle/wrapper/gradle-wrapper.jar
+.gradle-bootstrap/
+.vscode/
+
