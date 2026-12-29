@@ -18,10 +18,11 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.registry.Registries;;
 
 final class PlatformPickerScreen extends Screen {
-   private static final int COLUMNS = 14;
-   private static final int ROWS = 7;
-   private static final int SLOT = 20;
-   private static final int PAGE = 98;
+   // apparently not in use anymore
+   // private static final int COLUMNS = 14;
+   // private static final int ROWS = 7;
+   // private static final int SLOT = 20;
+   // private static final int PAGE = 98;
    private final Screen parent;
    private final Consumer<Identifier> select;
    private final List<PlatformPickerScreen.Material> materials;
@@ -105,15 +106,23 @@ final class PlatformPickerScreen extends Screen {
       }
    }
 
+   /*
    public void renderBackground(DrawContext context) {
       super.renderBackground(context);
-      context.fill(this.left - 12, this.top - 2, this.left + 292, this.top + 232, -15658735);
-      context.fill(this.left - 10, this.top, this.left + 290, this.top + 230, -3750202);
+      context.fill(this.left - 12, this.top - 2, this.left + 292, this.top + 232, 0xFF111111);
+      context.fill(this.left - 10, this.top, this.left + 290, this.top + 230, 0xFFC6C6C6);
    }
+   */
 
    public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+
+      this.renderBackground(context);
+      context.fill(this.left - 12, this.top - 2, this.left + 292, this.top + 232, 0xFF111111);
+      context.fill(this.left - 10, this.top, this.left + 290, this.top + 230, 0xFFC6C6C6);
+
+      context.drawText(this.textRenderer, this.title, this.left, this.top + 8, 0x00404040, false);
+
       super.render(context, mouseX, mouseY, delta);
-      context.drawText(this.textRenderer, this.title, this.left, this.top + 8, 4210752, false);
 
       for (int i = 0; i < 98; i++) {
          int x = this.left + i % 14 * 20;

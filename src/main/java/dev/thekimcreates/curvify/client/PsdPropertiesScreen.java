@@ -152,15 +152,22 @@ public final class PsdPropertiesScreen extends Screen {
         if (platformButton != null) platformButton.active = true;
     }
 
+    /* 1.20.1 does not call renderBackground
     @Override
     public void renderBackground(DrawContext context) {
         super.renderBackground(context);
         drawPanel(context, panelLeft(), panelTop());
     }
+    */
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
+
+        this.renderBackground(context);
+        drawPanel(context, panelLeft(), panelTop());
+
         super.render(context, mouseX, mouseY, delta);
+
         final int left = panelLeft();
         final int top = panelTop();
 
