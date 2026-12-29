@@ -34,5 +34,5 @@ jobs:
       - name: Upload mod JARs
         uses: actions/upload-artifact@v4
         with:
-          name: metrobuilder-${{ github.sha }}
+          name: curvify-${{ github.sha }}
           path: build/libs/*.jar
