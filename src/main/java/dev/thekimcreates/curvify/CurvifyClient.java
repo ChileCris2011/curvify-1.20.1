@@ -1,3 +1,5 @@
+package dev.thekimcreates.curvify;
+
 import dev.thekimcreates.curvify.client.CurvifyClientNetworking;
 import dev.thekimcreates.curvify.client.CurvedPsdModel;
 import net.fabricmc.api.ClientModInitializer;
